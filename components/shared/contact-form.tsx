@@ -28,6 +28,10 @@ import { PhoneInput } from "../ui/phone-input";
 import { toast } from "sonner";
 import { MeetingDrawer } from "./meeting-drawer";
 
+import { pushToDataLayer } from "@/lib/dataLayer";
+import { getStoredUtmParams } from "@/lib/utm";
+import { useTracking } from "@/contexts/tracking-context";
+
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   phone: z.string().min(10, "Please enter a valid phone number"),
@@ -43,6 +47,7 @@ export default function ContactForm({ initialAreas = [] }: ContactFormProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [areas, setAreas] = useState(initialAreas);
   const [isLoadingAreas, setIsLoadingAreas] = useState(false);
+  const { trackingData } = useTracking();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -75,13 +80,24 @@ export default function ContactForm({ initialAreas = [] }: ContactFormProps) {
   async function onSubmit(values: z.infer<typeof formSchema>) {
     try {
       setIsLoading(true);
+      const utmParams = getStoredUtmParams();
+
       const response = await fetch("/api/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, type: "contact" }),
+        body: JSON.stringify({ ...values, type: "contact", utm_params: utmParams }),
       });
 
       if (!response.ok) throw new Error("Failed to send message");
+
+      // Push success signal ONLY after backend confirms OK
+      pushToDataLayer({
+        event: "contact_form_success",
+        form_name: "contact_us",
+        page_type: trackingData.page_type || "contact",
+        location: values.location || trackingData.location || "",
+        ...utmParams,
+      });
 
       toast.success("Message sent successfully! We'll contact you soon.");
       form.reset();

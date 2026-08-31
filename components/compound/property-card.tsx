@@ -9,12 +9,16 @@ import { Button } from "@/components/ui/button";
 import type { Property } from "@/app/api/types";
 import { FaWhatsapp } from "react-icons/fa6";
 
+import { pushToDataLayer } from "@/lib/dataLayer";
+import { useTracking } from "@/contexts/tracking-context";
+
 interface PropertyCardProps {
   property: Property;
 }
 
 export function PropertyCard({ property }: PropertyCardProps) {
   const [isCopied, setIsCopied] = useState(false);
+  const { trackingData } = useTracking();
 
   const formatPrice = (price: string | number) => {
     const numPrice = typeof price === "string" ? parseFloat(price) : price;
@@ -30,6 +34,26 @@ export function PropertyCard({ property }: PropertyCardProps) {
     await navigator.clipboard.writeText(url);
     setIsCopied(true);
     setTimeout(() => setIsCopied(false), 2000);
+  };
+
+  const handleWhatsappClick = (e: React.MouseEvent) => {
+    pushToDataLayer({
+      cta_type: "whatsapp",
+      cta_location: "property_card",
+      project_name: property.compound?.name || trackingData.project_name || "",
+      project_id: property.compound?.documentId || trackingData.project_id || "",
+      page_type: trackingData.page_type || "other",
+    });
+  };
+
+  const handlePhoneClick = () => {
+    pushToDataLayer({
+      cta_type: "phone",
+      cta_location: "property_card",
+      project_name: property.compound?.name || trackingData.project_name || "",
+      project_id: property.compound?.documentId || trackingData.project_id || "",
+      page_type: trackingData.page_type || "other",
+    });
   };
 
   const mainImage = property.imageGallery?.[0]?.url || "/placeholder.svg";
@@ -58,31 +82,38 @@ export function PropertyCard({ property }: PropertyCardProps) {
           )}
         </div>
 
-        <div className="absolute bottom-2 left-2 flex gap-2">
+        <div className="absolute bottom-2 left-2 flex gap-2 z-20">
           <Button
             size="icon"
             variant="secondary"
-            className="h-10 w-10 rounded-full bg-green-400 hover:bg-green-700"
-            onClick={(e) => {
-              e.preventDefault();
-              window.open(
-                `https://wa.me/201100079891?text=I'm interested in ${property.name}`,
-                "_blank",
-              );
-            }}
+            className="h-10 w-10 rounded-full bg-green-500 hover:bg-green-600"
+            asChild
           >
-            <FaWhatsapp className="size-4 text-white" />
+            <a
+              href={`https://wa.me/201100079891?text=${encodeURIComponent(
+                `Hi, I'm interested in ${property.name}`
+              )}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={handleWhatsappClick}
+              aria-label="Contact on WhatsApp"
+            >
+              <FaWhatsapp className="size-5 text-white" />
+            </a>
           </Button>
           <Button
             size="icon"
             variant="secondary"
             className="h-10 w-10 rounded-full bg-[#05596B] hover:bg-[#028180]"
-            onClick={(e) => {
-              e.preventDefault();
-              window.location.href = "tel:+201100079891";
-            }}
+            asChild
           >
-            <Phone className="h-5 w-5 text-white" />
+            <a
+              href="tel:+201100079891"
+              onClick={handlePhoneClick}
+              aria-label="Call us"
+            >
+              <Phone className="h-5 w-5 text-white" />
+            </a>
           </Button>
         </div>
 

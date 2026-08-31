@@ -3,7 +3,9 @@ import ContactForm from "@/components/shared/contact-form";
 import { Suspense } from "react";
 import { ContactFormSkeleton } from "@/components/shared/loading/contact-form-skeleton";
 import { fetchAllAreas } from "@/app/api/fetchers";
-import { Phone, Mail, MapPin } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
+import { PageTrackingSetter } from "@/contexts/tracking-context";
+import { ContactPhoneLink } from "@/components/contact/contact-phone-link";
 
 async function getAreas() {
   try {
@@ -23,6 +25,7 @@ export default async function ContactPage() {
   const areas = await getAreas();
   return (
     <section className="relative min-h-screen pt-12">
+      <PageTrackingSetter page_type="contact" />
       <Image
         src="/contact-us.webp"
         alt="Contact Us"
@@ -47,18 +50,7 @@ export default async function ContactPage() {
             </div>
 
             <div className="space-y-4">
-              <a
-                href="tel:+201100079891"
-                className="flex items-center gap-4 p-4 bg-white/10 backdrop-blur-md rounded-xl hover:bg-white/20 transition-all duration-300 group"
-              >
-                <div className="p-3 bg-[#8DD3E5] rounded-lg group-hover:scale-110 transition-transform">
-                  <Phone className="h-5 w-5 text-[#013344]" />
-                </div>
-                <div>
-                  <p className="text-sm text-gray-300">Call us</p>
-                  <p className="text-white font-semibold">+20 (112) 396-0001</p>
-                </div>
-              </a>
+              <ContactPhoneLink />
 
               <a
                 href="mailto:sales@strada-properties.com"

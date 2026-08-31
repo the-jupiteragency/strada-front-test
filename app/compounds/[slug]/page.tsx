@@ -19,6 +19,7 @@ import {
   generateBreadcrumbSchema,
   generatePropertySchema,
 } from "@/lib/structured-data";
+import { PageTrackingSetter } from "@/contexts/tracking-context";
 
 interface CompoundPageProps {
   params: Promise<{
@@ -133,6 +134,12 @@ export default async function CompoundPage({ params }: CompoundPageProps) {
 
   return (
     <main className="min-h-screen bg-background pt-20 pb-28 md:pb-12 relative">
+      <PageTrackingSetter
+        page_type="project_page"
+        project_name={compound.name}
+        project_id={compound.documentId || String(compound.id)}
+        location={compound.area?.name || ""}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}

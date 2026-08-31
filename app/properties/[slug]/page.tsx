@@ -25,6 +25,7 @@ import {
   generateBreadcrumbSchema,
   generatePropertySchema,
 } from "@/lib/structured-data";
+import { PageTrackingSetter } from "@/contexts/tracking-context";
 
 interface PropertyPageProps {
   params: Promise<{ slug: string }>;
@@ -162,6 +163,15 @@ export default async function PropertyPage({ params }: PropertyPageProps) {
 
   return (
     <main className="min-h-screen bg-background pt-20 pb-28 md:pb-12 relative">
+      <PageTrackingSetter
+        page_type="property_page"
+        project_name={compound?.name || ""}
+        project_id={compound?.documentId || String(compound?.id || "")}
+        property_name={property.name}
+        property_id={property.documentId || String(property.id)}
+        property_type={property.propertyType || ""}
+        location={compound?.area?.name || property.area?.name || ""}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}

@@ -28,6 +28,10 @@ import { PhoneInput } from "@/components/ui/phone-input";
 import { Calendar, Loader2, Send } from "lucide-react";
 import { toast } from "sonner";
 
+import { pushToDataLayer } from "@/lib/dataLayer";
+import { getStoredUtmParams } from "@/lib/utm";
+import { useTracking } from "@/contexts/tracking-context";
+
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   phone: z.string().min(10, "Please enter a valid phone number"),
@@ -72,6 +76,7 @@ export function MeetingDrawer({ side = "right" }: MeetingDrawerProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const days = getNext7Days();
+  const { trackingData } = useTracking();
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -83,16 +88,38 @@ export function MeetingDrawer({ side = "right" }: MeetingDrawerProps) {
     },
   });
 
+  const handleOpenChange = (newOpen: boolean) => {
+    setOpen(newOpen);
+    if (newOpen) {
+      pushToDataLayer({
+        event: "meeting_drawer_open",
+        form_name: "schedule_meeting",
+        page_type: trackingData.page_type || "other",
+      });
+    }
+  };
+
   async function onSubmit(values: z.infer<typeof formSchema>) {
     try {
       setIsLoading(true);
+      const utmParams = getStoredUtmParams();
+
       const response = await fetch("/api/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, type: "meeting" }),
+        body: JSON.stringify({ ...values, type: "meeting", utm_params: utmParams }),
       });
 
       if (!response.ok) throw new Error("Failed to send request");
+
+      pushToDataLayer({
+        event: "meeting_booking_success",
+        form_name: "schedule_meeting",
+        page_type: trackingData.page_type || "other",
+        meeting_date: values.date,
+        meeting_time: values.time,
+        ...utmParams,
+      });
 
       toast.success("Meeting request sent successfully!");
       form.reset();
@@ -105,7 +132,7 @@ export function MeetingDrawer({ side = "right" }: MeetingDrawerProps) {
   }
 
   return (
-    <Drawer open={open} onOpenChange={setOpen} direction={side}>
+    <Drawer open={open} onOpenChange={handleOpenChange} direction={side}>
       <DrawerTrigger asChild>
         <Button className="w-full bg-white text-[#013344] border-2 border-[#05596B] hover:bg-[#05596B] hover:text-white transition-all duration-300 h-12 font-semibold shadow-md hover:shadow-lg">
           <Calendar className="mr-2 h-5 w-5" />

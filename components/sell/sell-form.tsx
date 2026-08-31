@@ -25,6 +25,9 @@ import { PhoneInput } from "@/components/ui/phone-input";
 import { toast } from "sonner";
 import { Loader2, CheckCircle2 } from "lucide-react";
 
+import { pushToDataLayer } from "@/lib/dataLayer";
+import { getStoredUtmParams } from "@/lib/utm";
+
 const sellFormSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters"),
   phone: z.string().min(8, "Please enter a valid phone number"),
@@ -108,12 +111,15 @@ export function SellForm({
   async function onSubmit(values: SellFormValues) {
     try {
       setIsLoading(true);
+      const utmParams = getStoredUtmParams();
+
       const response = await fetch("/api/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           ...values,
           type: "sell",
+          utm_params: utmParams,
         }),
       });
 
@@ -122,6 +128,15 @@ export function SellForm({
       if (!response.ok) {
         throw new Error(data.error || "Failed to submit property details");
       }
+
+      pushToDataLayer({
+        event: "sell_form_success",
+        form_name: "sell_property",
+        page_type: "sell",
+        location: values.location || "",
+        property_type: values.propertyType || "",
+        ...utmParams,
+      });
 
       setIsSubmitted(true);
       toast.success(

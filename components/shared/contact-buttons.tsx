@@ -4,12 +4,15 @@ import { Phone } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa6";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useTracking } from "@/contexts/tracking-context";
+import { pushToDataLayer } from "@/lib/dataLayer";
 
 interface ContactButtonsProps {
   phoneNumber: string;
   compoundName: string;
   className?: string;
   showFixedMobile?: boolean;
+  ctaLocation?: string;
 }
 
 export function ContactButtons({
@@ -17,12 +20,43 @@ export function ContactButtons({
   compoundName,
   className,
   showFixedMobile = true,
+  ctaLocation,
 }: ContactButtonsProps) {
+  const { trackingData } = useTracking();
+
   const whatsappMessage = encodeURIComponent(
     `Hi, I'm interested in ${compoundName}. Can you provide more details?`,
   );
   const cleanPhone = phoneNumber.replace(/\D/g, "");
   const whatsappUrl = `https://wa.me/${cleanPhone}?text=${whatsappMessage}`;
+
+  const resolvedLocation =
+    ctaLocation ||
+    (trackingData.page_type === "property_page"
+      ? "property_page"
+      : trackingData.page_type === "project_page"
+      ? "project_page"
+      : "inline");
+
+  const handleWhatsappClick = () => {
+    pushToDataLayer({
+      cta_type: "whatsapp",
+      cta_location: resolvedLocation,
+      project_name: compoundName || trackingData.project_name || "",
+      project_id: trackingData.project_id || "",
+      page_type: trackingData.page_type || "other",
+    });
+  };
+
+  const handlePhoneClick = () => {
+    pushToDataLayer({
+      cta_type: "phone",
+      cta_location: resolvedLocation,
+      project_name: compoundName || trackingData.project_name || "",
+      project_id: trackingData.project_id || "",
+      page_type: trackingData.page_type || "other",
+    });
+  };
 
   return (
     <>
@@ -33,7 +67,7 @@ export function ContactButtons({
           className="flex-1 bg-[#E9E8E9] hover:bg-[#E9E8E9]/80 text-[#05596B] text-lg lg:text-xl font-bold h-12 rounded-xl shadow-xs transition-transform active:scale-95"
           size="lg"
         >
-          <a href={`tel:${phoneNumber}`}>
+          <a href={`tel:${phoneNumber}`} onClick={handlePhoneClick}>
             <Phone className="mr-2 h-5 w-5 lg:h-6 lg:w-6" />
             Call Us
           </a>
@@ -43,7 +77,12 @@ export function ContactButtons({
           className="flex-1 bg-[#25D366] hover:bg-[#20bd5a] text-white text-lg lg:text-xl font-bold h-12 rounded-xl shadow-xs transition-transform active:scale-95"
           size="lg"
         >
-          <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={handleWhatsappClick}
+          >
             <FaWhatsapp className="mr-2 h-5 w-5 lg:h-6 lg:w-6" />
             WhatsApp
           </a>
@@ -61,6 +100,7 @@ export function ContactButtons({
             >
               <a
                 href={`tel:${phoneNumber}`}
+                onClick={handlePhoneClick}
                 className="flex items-center justify-center"
               >
                 <Phone className="mr-2 h-5 w-5 text-[#05596B]" />
@@ -76,6 +116,7 @@ export function ContactButtons({
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={handleWhatsappClick}
                 className="flex items-center justify-center"
               >
                 <FaWhatsapp className="mr-2 h-5 w-5" />
@@ -88,3 +129,4 @@ export function ContactButtons({
     </>
   );
 }
+

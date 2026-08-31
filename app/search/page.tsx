@@ -18,10 +18,15 @@ export const metadata: Metadata = generatePageMetadata({
   path: "/search",
 });
 
+import { PageTrackingSetter } from "@/contexts/tracking-context";
+
 export default function SearchPage() {
   return (
-    <Suspense fallback={<PageLoader />}>
-      <SearchContent />
-    </Suspense>
+    <>
+      <PageTrackingSetter page_type="search" />
+      <Suspense fallback={<PageLoader />}>
+        <SearchContent />
+      </Suspense>
+    </>
   );
 }

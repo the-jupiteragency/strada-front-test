@@ -1,7 +1,10 @@
 
 
+"use client";
+
 import Link from "next/link";
 import Image from "@/components/ui/NextImage";
+import { FaWhatsapp } from "react-icons/fa6";
 import {
   Facebook,
   Instagram,
@@ -10,8 +13,32 @@ import {
   Phone,
   MapPin,
 } from "lucide-react";
+import { useTracking } from "@/contexts/tracking-context";
+import { pushToDataLayer } from "@/lib/dataLayer";
 
 export default function Footer() {
+  const { trackingData } = useTracking();
+
+  const handlePhoneClick = () => {
+    pushToDataLayer({
+      cta_type: "phone",
+      cta_location: "footer",
+      project_name: trackingData.project_name || "",
+      project_id: trackingData.project_id || "",
+      page_type: trackingData.page_type || "other",
+    });
+  };
+
+  const handleWhatsappClick = () => {
+    pushToDataLayer({
+      cta_type: "whatsapp",
+      cta_location: "footer",
+      project_name: trackingData.project_name || "",
+      project_id: trackingData.project_id || "",
+      page_type: trackingData.page_type || "other",
+    });
+  };
+
   return (
     <footer className="bg-[#003344] text-white">
       {/* Main Footer */}
@@ -166,9 +193,22 @@ export default function Footer() {
                 <Phone className="h-4 w-4 md:h-5 md:w-5 text-[#E3A325] shrink-0" />
                 <a
                   href="tel:+201100079891"
+                  onClick={handlePhoneClick}
                   className="text-gray-300 hover:text-[#E3A325] transition-colors text-sm md:text-base"
                 >
-                  Get in touch
+                  +20 110 007 9891
+                </a>
+              </li>
+              <li className="flex gap-2 md:gap-3">
+                <FaWhatsapp className="h-4 w-4 md:h-5 md:w-5 text-[#25D366] shrink-0" />
+                <a
+                  href="https://wa.me/201100079891?text=Hi%2C%20I%27m%20interested%20in%20your%20properties"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={handleWhatsappClick}
+                  className="text-gray-300 hover:text-[#E3A325] transition-colors text-sm md:text-base"
+                >
+                  WhatsApp Us
                 </a>
               </li>
               <li className="flex gap-2 md:gap-3">

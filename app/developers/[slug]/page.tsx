@@ -19,6 +19,7 @@ import { AreaCompoundsGrid } from "@/components/shared/compounds-grid";
 import { ContactButtons } from "@/components/shared/contact-buttons";
 import { generatePageMetadata } from "@/lib/metadata";
 import { generateBreadcrumbSchema } from "@/lib/structured-data";
+import { PageTrackingSetter } from "@/contexts/tracking-context";
 
 export async function generateMetadata({
   params,
@@ -89,6 +90,7 @@ export default async function DeveloperDetailPage({
 
   return (
     <main className="min-h-screen w-full bg-white relative pt-20 pb-28 md:pb-12">
+      <PageTrackingSetter page_type="developer_page" />
       <div
         className="absolute inset-0 z-0"
         style={{

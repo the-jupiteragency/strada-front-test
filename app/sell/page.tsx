@@ -7,6 +7,7 @@ import {
   fetchUniquePropertyTypes,
 } from "@/app/api/fetchers";
 import { generatePageMetadata } from "@/lib/metadata";
+import { PageTrackingSetter } from "@/contexts/tracking-context";
 
 export const metadata: Metadata = generatePageMetadata({
   title: "Sell Your Property With Strada Properties",
@@ -83,7 +84,8 @@ export default async function SellPage() {
   ];
 
   return (
-    <main className="min-h-screen w-full bg-white relative pt-24 pb-16">
+    <main className="min-h-screen bg-[#F8FAFC] py-8 sm:py-12 relative overflow-hidden">
+      <PageTrackingSetter page_type="sell" />
       {/* Background Gradient */}
       <div
         className="absolute inset-0 z-0 pointer-events-none"

@@ -6,6 +6,8 @@ import { useState, useEffect } from "react";
 import { FaWhatsapp } from "react-icons/fa6";
 import { usePathname } from "next/navigation";
 import { useFavorites } from "@/contexts/favorites-context";
+import { useTracking } from "@/contexts/tracking-context";
+import { pushToDataLayer } from "@/lib/dataLayer";
 import {
   Menu,
   Home,
@@ -34,6 +36,7 @@ export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMounted, setIsMounted] = useState(false);
   const { count } = useFavorites();
+  const { trackingData } = useTracking();
 
   const pathname = usePathname();
 
@@ -45,6 +48,26 @@ export default function Header() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  const handleWhatsappClick = () => {
+    pushToDataLayer({
+      cta_type: "whatsapp",
+      cta_location: "header",
+      project_name: trackingData.project_name || "",
+      project_id: trackingData.project_id || "",
+      page_type: trackingData.page_type || "other",
+    });
+  };
+
+  const handlePhoneClick = () => {
+    pushToDataLayer({
+      cta_type: "phone",
+      cta_location: "header",
+      project_name: trackingData.project_name || "",
+      project_id: trackingData.project_id || "",
+      page_type: trackingData.page_type || "other",
+    });
+  };
 
   const navigationLinks = [
     { href: "/", icon: Home, label: "Home" },
@@ -73,17 +96,6 @@ export default function Header() {
       icon: Users,
       label: "About Us",
     },
-    // {
-    //   href: "/areas",
-    //   icon: MapPinned,
-    //   label: "Destinations",
-    // },
-    // {
-    //   href: "/developers",
-    //   icon: HardHat,
-    //   label: "Developers",
-    // },
-
     {
       href: "/contact",
       icon: Phone,
@@ -184,6 +196,7 @@ export default function Header() {
                 href="https://wa.me/201100079891?text=Hi%2C%20I%27m%20interested%20in%20your%20properties"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={handleWhatsappClick}
                 aria-label="Contact us on WhatsApp"
               >
                 <FaWhatsapp className="h-4 w-4" />
@@ -197,7 +210,11 @@ export default function Header() {
               size="sm"
               asChild
             >
-              <a href="tel:+1234567890" aria-label="Call us">
+              <a
+                href="tel:+201100079891"
+                onClick={handlePhoneClick}
+                aria-label="Call us"
+              >
                 <PhoneIcon className="h-4 w-4" />
                 Call Us
               </a>
@@ -292,6 +309,7 @@ export default function Header() {
                           href="https://wa.me/201100079891?text=Hi%2C%20I%27m%20interested%20in%20your%20properties"
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={handleWhatsappClick}
                         >
                           <FaWhatsapp className="h-4 w-4" />
                           WhatsApp
@@ -302,7 +320,7 @@ export default function Header() {
                         className="flex-1 bg-[#E3A325] hover:bg-[#d39822] text-white gap-2"
                         size="sm"
                       >
-                        <a href="tel:+1234567890">
+                        <a href="tel:+201100079891" onClick={handlePhoneClick}>
                           <PhoneIcon className="h-4 w-4" />
                           Call Us
                         </a>
@@ -318,3 +336,4 @@ export default function Header() {
     </header>
   );
 }
+

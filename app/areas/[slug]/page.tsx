@@ -15,6 +15,7 @@ import { AreaNewLaunchesSlider } from "@/components/shared/new-launches-slider";
 import { AreaCompoundsGrid } from "@/components/shared/compounds-grid";
 import { generatePageMetadata } from "@/lib/metadata";
 import { generateBreadcrumbSchema } from "@/lib/structured-data";
+import { PageTrackingSetter } from "@/contexts/tracking-context";
 
 export async function generateMetadata({
   params,
@@ -59,11 +60,16 @@ export default async function AreaDetailPage({
 
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Home", url: "https://www.strada-properties.com" },
-    { name: area.name, url: `https://www.strada-properties.com/areas/${slug}` },
+    { name: "Areas", url: "https://www.strada-properties.com/areas" },
+    {
+      name: area.name,
+      url: `https://www.strada-properties.com/areas/${slug}`,
+    },
   ]);
 
   return (
     <main className="min-h-screen w-full bg-white relative pt-20 pb-28 md:pb-12">
+      <PageTrackingSetter page_type="area_page" location={area.name} />
       <div
         className="absolute inset-0 z-0"
         style={{

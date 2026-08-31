@@ -12,6 +12,7 @@ import { AboutSkeleton } from "@/components/shared/loading/about-skeleton";
 import { BreadcrumbCustom } from "@/components/shared/breadcrumb-custom";
 import type { Metadata } from "next";
 import { generatePageMetadata } from "@/lib/metadata";
+import { PageTrackingSetter } from "@/contexts/tracking-context";
 
 export const metadata: Metadata = generatePageMetadata({
   title: "New Launches - Latest Property Projects in Egypt",
@@ -55,6 +56,7 @@ export default async function NewLaunches() {
 
   return (
     <main>
+      <PageTrackingSetter page_type="new_launches" />
       <div className="relative h-[350px]">
         <div
           className="absolute inset-0 bg-cover bg-center overflow-hidden"

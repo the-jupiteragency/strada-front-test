@@ -18,6 +18,7 @@ import { SliderSkeleton } from "@/components/shared/loading/slider-skeleton";
 import Image from "@/components/ui/NextImage";
 import SearchBar from "@/components/home/search-bar";
 import { generatePageMetadata } from "@/lib/metadata";
+import { PageTrackingSetter } from "@/contexts/tracking-context";
 
 export const revalidate = 3600;
 
@@ -119,6 +120,7 @@ async function PartnersSection() {
 export default async function HomePage() {
   return (
     <main>
+      <PageTrackingSetter page_type="home" />
       <div className="relative h-[560px] sm:h-[600px] lg:h-[690px]">
         <Image
           src="/Home.webp"
