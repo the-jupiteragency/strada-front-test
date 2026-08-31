@@ -7,6 +7,10 @@ export interface DataLayerEvent {
   property_id?: string;
   property_type?: string;
   location?: string;
+  area_name?: string;
+  area_id?: string;
+  developer_name?: string;
+  developer_id?: string;
   cta_type?: "whatsapp" | "phone";
   cta_location?: string;
   form_name?: string;

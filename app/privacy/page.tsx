@@ -24,9 +24,6 @@ export default function PrivacyPage() {
           <h1 className="text-3xl md:text-5xl font-bold mb-4">
             Privacy Policy
           </h1>
-          <p className="text-lg md:text-xl text-gray-300">
-            Last updated: August 2026
-          </p>
         </div>
       </section>
 
@@ -173,9 +170,9 @@ export default function PrivacyPage() {
                 9. Changes to This Policy
               </h2>
               <p className="text-gray-700 leading-relaxed">
-                We may update this Privacy Policy from time to time. Any
-                changes will be posted on this page with an updated revision
-                date. We encourage you to review this policy periodically.
+                We may update this Privacy Policy from time to time. Any changes
+                will be posted on this page with an updated revision date. We
+                encourage you to review this policy periodically.
               </p>
             </div>
 

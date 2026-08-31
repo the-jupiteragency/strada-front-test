@@ -90,7 +90,11 @@ export default async function DeveloperDetailPage({
 
   return (
     <main className="min-h-screen w-full bg-white relative pt-20 pb-28 md:pb-12">
-      <PageTrackingSetter page_type="developer_page" />
+      <PageTrackingSetter
+        page_type="developer_page"
+        developer_name={developer.name}
+        developer_id={developer.documentId || String(developer.id)}
+      />
       <div
         className="absolute inset-0 z-0"
         style={{

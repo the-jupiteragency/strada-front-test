@@ -69,7 +69,12 @@ export default async function AreaDetailPage({
 
   return (
     <main className="min-h-screen w-full bg-white relative pt-20 pb-28 md:pb-12">
-      <PageTrackingSetter page_type="area_page" location={area.name} />
+      <PageTrackingSetter
+        page_type="area_page"
+        location={area.name}
+        area_name={area.name}
+        area_id={area.documentId || String(area.id)}
+      />
       <div
         className="absolute inset-0 z-0"
         style={{

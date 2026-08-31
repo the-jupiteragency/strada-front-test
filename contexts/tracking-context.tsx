@@ -11,6 +11,10 @@ export interface PageTrackingData {
   property_id?: string;
   property_type?: string;
   location?: string;
+  area_name?: string;
+  area_id?: string;
+  developer_name?: string;
+  developer_id?: string;
 }
 
 interface TrackingContextType {
@@ -59,6 +63,10 @@ export function PageTrackingSetter(data: PageTrackingData) {
     data.property_id,
     data.property_type,
     data.location,
+    data.area_name,
+    data.area_id,
+    data.developer_name,
+    data.developer_id,
     setTrackingData,
   ]);
 

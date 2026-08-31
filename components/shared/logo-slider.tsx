@@ -12,30 +12,66 @@ interface PartnerItem {
 }
 
 const fallbackPartners: PartnerItem[] = [
-  { name: "Modon Developments", slug: "modon", logo: "/logo/logo1.svg" },
+  {
+    name: "Al Ahly Sabbour",
+    slug: "al-ahly-sabbour",
+    logo: "/logo/al-ahly-sabbour.svg",
+  },
+  {
+    name: "City Edge Developments",
+    slug: "city-edge",
+    logo: "/logo/city-edge.svg",
+  },
+  {
+    name: "Emaar Misr",
+    slug: "emaar-misr",
+    logo: "/logo/emaar-misr.svg",
+  },
   {
     name: "Hassan Allam Properties",
     slug: "hassan-allam",
-    logo: "/logo/logo2.svg",
+    logo: "/logo/hassan-allam.svg",
+  },
+  {
+    name: "Hyde Park Developments",
+    slug: "hyde-park",
+    logo: "/logo/hyde-park.svg",
+  },
+  {
+    name: "Iwan Developments",
+    slug: "iwan",
+    logo: "/logo/iwan.svg",
+  },
+  {
+    name: "LMD",
+    slug: "lmd",
+    logo: "/logo/lmd.svg",
+  },
+  {
+    name: "Marakez",
+    slug: "marakez",
+    logo: "/logo/marakez.svg",
+  },
+  {
+    name: "Ora Developers",
+    slug: "ora-developments",
+    logo: "/logo/ora.svg",
   },
   {
     name: "Palm Hills Developments",
     slug: "palm-hills",
-    logo: "/logo/logo3.svg",
+    logo: "/logo/palm-hills.svg",
   },
-  { name: "SODIC", slug: "sodic", logo: "/logo/logo4.svg" },
-  { name: "Madinet Masr (MNHD)", slug: "mnhd", logo: "/logo/logo5.svg" },
   {
-    name: "Hyde Park Developments",
-    slug: "hyde-park",
-    logo: "/logo/logo6.svg",
+    name: "SODIC",
+    slug: "sodic",
+    logo: "/logo/sodic.svg",
   },
-  { name: "Madaar Development", slug: "madaar", logo: "/logo/logo7.svg" },
-  { name: "Ora Developers", slug: "ora-developments", logo: "/logo/logo8.svg" },
-  { name: "Marakez", slug: "marakez", logo: "/logo/logo9.svg" },
-  { name: "La Vista Developments", slug: "lavista", logo: "/logo/logo10.svg" },
-  { name: "Mountain View", slug: "mountain-view", logo: "/logo/logo11.svg" },
-  { name: "Emaar Misr", slug: "emaar-misr", logo: "/logo/logo12.svg" },
+  {
+    name: "Tatweer Misr",
+    slug: "tatweer-misr",
+    logo: "/logo/tatweer-misr.svg",
+  },
 ];
 
 interface LogoSliderProps {

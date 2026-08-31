@@ -24,9 +24,6 @@ export default function TermsPage() {
           <h1 className="text-3xl md:text-5xl font-bold mb-4">
             Terms &amp; Conditions
           </h1>
-          <p className="text-lg md:text-xl text-gray-300">
-            Last updated: August 2026
-          </p>
         </div>
       </section>
 
@@ -105,11 +102,10 @@ export default function TermsPage() {
               </h2>
               <p className="text-gray-700 leading-relaxed">
                 All content on this website, including but not limited to text,
-                graphics, logos, images, and software, is the property of
-                Strada Properties or its content suppliers and is protected by
-                Egyptian and international copyright laws. You may not use,
-                reproduce, or distribute any content without prior written
-                consent.
+                graphics, logos, images, and software, is the property of Strada
+                Properties or its content suppliers and is protected by Egyptian
+                and international copyright laws. You may not use, reproduce, or
+                distribute any content without prior written consent.
               </p>
             </div>
 
@@ -120,8 +116,8 @@ export default function TermsPage() {
               <p className="text-gray-700 leading-relaxed">
                 Strada Properties shall not be held liable for any direct,
                 indirect, incidental, or consequential damages arising from the
-                use of our website or services. We do not guarantee uninterrupted
-                or error-free access to our website.
+                use of our website or services. We do not guarantee
+                uninterrupted or error-free access to our website.
               </p>
             </div>
 

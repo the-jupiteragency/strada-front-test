@@ -59,7 +59,7 @@ interface SellFormProps {
   propertyTypes?: string[];
 }
 
-const DEFAULT_PROPERTY_TYPES = [
+const HARDCODED_PROPERTY_TYPES = [
   "Apartment",
   "Standalone Villa",
   "Townhouse",
@@ -72,13 +72,13 @@ const DEFAULT_PROPERTY_TYPES = [
   "Clinic",
   "Office",
   "Commercial Retail",
+  "Land",
+  "Building",
   "Other",
 ];
 
 export function SellForm({
   areas = [],
-  compounds = [],
-  propertyTypes = DEFAULT_PROPERTY_TYPES,
 }: SellFormProps) {
   const [isLoading, setIsLoading] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -94,19 +94,6 @@ export function SellForm({
       description: "",
     },
   });
-
-  const selectedLocation = form.watch("location");
-
-  // Filter compounds by selected location if applicable
-  const filteredCompounds = useMemo(() => {
-    if (!selectedLocation || selectedLocation === "other") return compounds;
-    const matched = compounds.filter(
-      (c) =>
-        c.areaSlug?.toLowerCase() === selectedLocation.toLowerCase() ||
-        c.areaName?.toLowerCase() === selectedLocation.toLowerCase()
-    );
-    return matched.length > 0 ? matched : compounds;
-  }, [selectedLocation, compounds]);
 
   async function onSubmit(values: SellFormValues) {
     try {
@@ -135,6 +122,7 @@ export function SellForm({
         page_type: "sell",
         location: values.location || "",
         property_type: values.propertyType || "",
+        compound: values.compound || "",
         ...utmParams,
       });
 
@@ -215,7 +203,7 @@ export function SellForm({
               render={({ field }) => (
                 <FormItem>
                   <FormControl>
-                    <div className="[&_input]:h-12 [&_input]:bg-white [&_input]:border [&_input]:border-gray-200 [&_input]:rounded-r-lg [&_button]:h-12 [&_button]:bg-white [&_button]:border [&_button]:border-gray-200 [&_button]:rounded-l-lg">
+                    <div className="[&_input]:h-12 [&_input]:bg-[#fff] [&_input]:border [&_input]:border-gray-200 [&_input]:rounded-r-lg [&_button]:h-12 [&_button]:bg-white [&_button]:border [&_button]:border-gray-200 [&_button]:rounded-l-lg">
                       <PhoneInput
                         placeholder="Phone Number"
                         defaultCountry="EG"
@@ -275,23 +263,13 @@ export function SellForm({
               name="compound"
               render={({ field }) => (
                 <FormItem>
-                  <Select onValueChange={field.onChange} value={field.value || ""}>
-                    <FormControl>
-                      <SelectTrigger className="h-12 bg-white border border-gray-200 rounded-lg text-sm text-gray-900 focus:ring-1 focus:ring-[#05596B] focus:border-[#05596B] w-full">
-                        <SelectValue placeholder="Compound (Optional)" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent className="max-h-60 bg-white">
-                      <SelectItem value="Standalone / Outside Compound">
-                        Standalone / Outside Compound
-                      </SelectItem>
-                      {filteredCompounds.map((compound) => (
-                        <SelectItem key={compound.id} value={compound.name}>
-                          {compound.name}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                  <FormControl>
+                    <Input
+                      placeholder="Compound (Optional)"
+                      className="h-12 bg-white border border-gray-200 rounded-lg text-sm text-gray-900 placeholder:text-gray-400 focus-visible:ring-1 focus-visible:ring-[#05596B] focus-visible:border-[#05596B]"
+                      {...field}
+                    />
+                  </FormControl>
                   <FormMessage className="text-xs text-red-500" />
                 </FormItem>
               )}
@@ -311,7 +289,7 @@ export function SellForm({
                     </SelectTrigger>
                   </FormControl>
                   <SelectContent className="max-h-60 bg-white">
-                    {propertyTypes.map((type) => (
+                    {HARDCODED_PROPERTY_TYPES.map((type) => (
                       <SelectItem key={type} value={type}>
                         {type}
                       </SelectItem>
