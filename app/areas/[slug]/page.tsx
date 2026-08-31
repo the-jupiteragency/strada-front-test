@@ -109,37 +109,48 @@ export default async function AreaDetailPage({
           </BreadcrumbList>
         </Breadcrumb>
 
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6 sm:mb-8">
           <div>
-            <h1 className="text-4xl font-bold mb-2">{area.name}</h1>
-            <p className="text-muted-foreground">
+            <h1 className="text-2xl sm:text-4xl font-bold mb-1 sm:mb-2 text-[#05596B]">
+              {area.name}
+            </h1>
+            <p className="text-xs sm:text-sm text-muted-foreground">
               {allCompounds.length} Compounds • {totalProperties} Properties
             </p>
           </div>
           <ContactButtons
             phoneNumber="+201100079891"
             compoundName={area.name}
+            ctaLocation="area_page"
           />
         </div>
 
         {newLaunches.length > 0 && (
-          <section className="mb-12">
-            <h2 className="text-2xl font-bold mb-6">New Launches</h2>
+          <section className="mb-8 sm:mb-12">
+            <h2 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 text-[#05596B]">
+              New Launches
+            </h2>
             <AreaNewLaunchesSlider compounds={newLaunches} />
           </section>
         )}
 
-        <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-6">All Compounds</h2>
+        <section className="mb-8 sm:mb-12">
+          <h2 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 text-[#05596B]">
+            All Compounds
+          </h2>
           <AreaCompoundsGrid compounds={regularCompounds} />
         </section>
 
-        <section className="bg-white rounded-xl p-8 shadow-sm">
-          <h2 className="text-2xl font-bold mb-4">About {area.name}</h2>
-          <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
-            {area.description}
-          </p>
-        </section>
+        {area.description && (
+          <section className="bg-white rounded-xl p-4 sm:p-8 shadow-sm">
+            <h2 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4 text-[#05596B]">
+              About {area.name}
+            </h2>
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed whitespace-pre-line">
+              {area.description}
+            </p>
+          </section>
+        )}
       </div>
     </main>
   );

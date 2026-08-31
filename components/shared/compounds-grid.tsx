@@ -64,7 +64,7 @@ export function AreaCompoundsGrid({ compounds }: AreaCompoundsGridProps) {
 
   return (
     <div className="space-y-8">
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
         {currentCompounds.map((compound) => (
           <div
             key={compound.documentId}
@@ -79,7 +79,7 @@ export function AreaCompoundsGrid({ compounds }: AreaCompoundsGridProps) {
                       alt={compound.name}
                       fill
                       className="object-cover hover:scale-105 transition-transform duration-500"
-                      sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     />
                   ) : (
                     <div className="h-full w-full bg-muted flex items-center justify-center">
@@ -90,7 +90,7 @@ export function AreaCompoundsGrid({ compounds }: AreaCompoundsGridProps) {
               </Link>
             </div>
 
-            <div className="p-6 flex flex-col flex-1">
+            <div className="p-4 sm:p-6 flex flex-col flex-1">
               <Link href={`/compounds/${compound.slug}`} className="flex-1">
                 <div className="flex items-center gap-3 mb-4">
                   {compound.developer?.logo && (

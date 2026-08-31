@@ -1,5 +1,3 @@
-
-
 "use client";
 
 import Link from "next/link";
@@ -52,7 +50,7 @@ export default function Footer() {
                 width={200}
                 height={60}
                 className="object-contain"
-                sizes="(max-width: 768px) 160px, 200px"
+                sizes="(max-width: 768px) 90px, 120px"
                 style={{ width: "auto", height: "auto" }}
               />
             </div>

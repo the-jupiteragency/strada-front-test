@@ -15,7 +15,16 @@ export function AreaNewLaunchesSlider({
   compounds,
 }: AreaNewLaunchesSliderProps) {
   const [currentIndex, setCurrentIndex] = React.useState(0);
-  const itemsPerView = 3;
+  const [isMobile, setIsMobile] = React.useState(false);
+
+  React.useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
+  const itemsPerView = isMobile ? 2 : 3;
   const maxIndex = Math.max(0, compounds.length - itemsPerView);
 
   const next = () => setCurrentIndex((prev) => Math.min(prev + 1, maxIndex));
@@ -27,7 +36,7 @@ export function AreaNewLaunchesSlider({
     <div className="relative">
       <div className="overflow-hidden">
         <div
-          className="flex transition-transform duration-500 ease-out gap-6"
+          className="flex transition-transform duration-500 ease-out gap-3 sm:gap-6"
           style={{
             transform: `translateX(-${currentIndex * (100 / itemsPerView)}%)`,
           }}
@@ -36,36 +45,36 @@ export function AreaNewLaunchesSlider({
             <Link
               key={compound.documentId}
               href={`/compounds/${compound.slug}`}
-              className="min-w-[calc(33.333%-1rem)] shrink-0"
+              className="w-[calc(50%-0.375rem)] md:w-[calc(33.333%-1rem)] shrink-0"
             >
-              <div className="group relative aspect-4/3 overflow-hidden rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300">
+              <div className="group relative aspect-4/3 overflow-hidden rounded-xl sm:rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300">
                 {compound.imageGallery?.[0] ? (
                   <Image
                     src={compound.imageGallery[0].url}
                     alt={compound.name}
                     fill
                     className="object-cover group-hover:scale-110 transition-transform duration-500"
-                    sizes="33vw"
+                    sizes="(max-width: 768px) 50vw, 33vw"
                   />
                 ) : (
                   <div className="h-full w-full bg-muted flex items-center justify-center">
-                    <span className="text-muted-foreground">No image</span>
+                    <span className="text-muted-foreground text-xs sm:text-sm">No image</span>
                   </div>
                 )}
                 <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/50 to-transparent" />
-                <div className="absolute top-4 left-4">
-                  <span className="bg-cyan-700 text-white px-3 py-1 rounded-full text-xs font-semibold">
+                <div className="absolute top-2.5 left-2.5 sm:top-4 sm:left-4">
+                  <span className="bg-cyan-700 text-white px-2.5 py-0.5 sm:px-3 sm:py-1 rounded-full text-[10px] sm:text-xs font-semibold">
                     New Launch
                   </span>
                 </div>
-                <div className="absolute bottom-0 left-0 right-0 p-6 text-white">
-                  <p className="text-sm font-medium mb-2 opacity-90">
+                <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-6 text-white">
+                  <p className="text-[11px] sm:text-sm font-medium mb-1 opacity-90 truncate">
                     {compound.developer?.name || "Developer"}
                   </p>
-                  <h3 className="text-xl font-bold mb-2 line-clamp-2">
+                  <h3 className="text-xs sm:text-xl font-bold mb-1 sm:mb-2 line-clamp-2 leading-snug">
                     {compound.name}
                   </h3>
-                  <p className="text-lg font-semibold">
+                  <p className="text-xs sm:text-lg font-semibold">
                     {formatPrice(compound.startPrice)}
                   </p>
                 </div>

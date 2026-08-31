@@ -20,6 +20,7 @@ import {
   Heart,
   PhoneIcon,
   Tag,
+  X,
 } from "lucide-react";
 
 import {
@@ -238,26 +239,30 @@ export default function Header() {
               </SheetTrigger>
               <SheetContent
                 side="right"
-                className="w-[300px] sm:w-[350px] bg-white"
+                className="w-[300px] sm:w-[350px] bg-white p-0 [&>.absolute]:hidden"
               >
-                <SheetHeader className="border-b pb-4">
-                  <SheetTitle className="text-left">
+                <SheetHeader className="flex flex-row items-center justify-between border-b px-4 py-3">
+                  <SheetTitle className="text-left m-0">
                     <Link href="/" className="flex items-center">
-                      <div className="relative h-10 aspect-square">
+                      <div className="relative h-14 w-36">
                         <Image
                           src="/LogoD.svg"
                           alt="Strada Logo"
                           fill
-                          sizes="40px"
-                          className="object-contain"
+                          sizes="144px"
+                          className="object-contain object-left"
                           priority
                         />
                       </div>
                     </Link>
                   </SheetTitle>
+                  <SheetClose className="rounded-full p-2 hover:bg-gray-100 text-gray-500 transition-colors focus:outline-none focus:ring-2 focus:ring-[#05596B]">
+                    <X className="h-5 w-5" />
+                    <span className="sr-only">Close</span>
+                  </SheetClose>
                 </SheetHeader>
                 <nav
-                  className="flex flex-col mt-8"
+                  className="flex flex-col mt-4 px-2"
                   aria-label="Mobile navigation"
                 >
                   <SheetClose asChild>
@@ -336,4 +341,3 @@ export default function Header() {
     </header>
   );
 }
-

@@ -38,7 +38,7 @@ const NewLaunchCard = React.forwardRef<HTMLDivElement, CompoundCardProps>(
               alt={compound.name}
               fill
               className="object-cover"
-              sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw"
+              sizes="(max-width: 640px) 50vw, (max-width: 768px) 50vw, 33vw"
               onError={(e) => {
                 const target = e.target as HTMLImageElement;
                 target.src = "/placeholder.svg";
@@ -46,16 +46,15 @@ const NewLaunchCard = React.forwardRef<HTMLDivElement, CompoundCardProps>(
             />
           ) : (
             <div className="h-full w-full flex items-center justify-center bg-muted">
-              <span className="text-muted-foreground text-sm">No image</span>
+              <span className="text-muted-foreground text-xs sm:text-sm">No image</span>
             </div>
           )}
           <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/40 to-transparent" />
-          <div className="absolute bottom-0 left-0 right-0 p-3 sm:p-4 text-white">
-            <p className="text-xs sm:text-sm font-medium mb-1 opacity-90">
-              {compound.area?.name || "Unknown Area"} •
-              {formatPrice(compound.startPrice)}
+          <div className="absolute bottom-0 left-0 right-0 p-2.5 sm:p-4 text-white">
+            <p className="text-[11px] sm:text-sm font-medium mb-0.5 sm:mb-1 opacity-90 truncate">
+              {compound.area?.name || "Unknown Area"} • {formatPrice(compound.startPrice)}
             </p>
-            <h3 className="text-sm sm:text-base font-bold line-clamp-2">
+            <h3 className="text-xs sm:text-base font-bold line-clamp-2 leading-snug">
               {compound.name}
             </h3>
           </div>

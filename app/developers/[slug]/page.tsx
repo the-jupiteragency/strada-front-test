@@ -129,23 +129,25 @@ export default async function DeveloperDetailPage({
           </BreadcrumbList>
         </Breadcrumb>
 
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-8">
-          <div className="flex items-center gap-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 sm:gap-6 mb-6 sm:mb-8">
+          <div className="flex items-center gap-4 sm:gap-6">
             {developer.logo && (
-              <div className="relative w-24 h-24 shrink-0">
+              <div className="relative w-16 h-16 sm:w-24 sm:h-24 shrink-0">
                 <Image
                   src={developer.logo.url}
                   alt={developer.name}
                   fill
                   className="object-contain rounded-full"
                   loading="lazy"
-                  sizes="(max-width: 768px) 100vw, 400px"
+                  sizes="(max-width: 640px) 64px, 96px"
                 />
               </div>
             )}
             <div>
-              <h1 className="text-4xl font-bold mb-2">{developer.name}</h1>
-              <p className="text-muted-foreground">
+              <h1 className="text-2xl sm:text-4xl font-bold mb-1 sm:mb-2 text-[#05596B]">
+                {developer.name}
+              </h1>
+              <p className="text-xs sm:text-sm text-muted-foreground">
                 {allCompounds.length} Compounds • {totalProperties} Properties
               </p>
             </div>
@@ -153,18 +155,21 @@ export default async function DeveloperDetailPage({
           <ContactButtons
             phoneNumber="+201100079891"
             compoundName={developer.name}
+            ctaLocation="developer_page"
           />
         </div>
 
         {uniqueAreas.length > 0 && (
-          <section className="mb-12 bg-white rounded-xl p-8 shadow-sm">
-            <h2 className="text-2xl font-bold mb-6">Developer Areas</h2>
-            <div className="flex flex-wrap gap-3">
+          <section className="mb-8 sm:mb-12 bg-white rounded-xl p-4 sm:p-8 shadow-sm">
+            <h2 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 text-[#05596B]">
+              Developer Areas
+            </h2>
+            <div className="flex flex-wrap gap-2 sm:gap-3">
               {uniqueAreas.map((area) => (
                 <Link
                   key={area.documentId}
                   href={`/areas/${area.slug}`}
-                  className="px-6 py-3 bg-primary/10 hover:bg-primary/20 text-primary rounded-full font-medium transition-colors"
+                  className="px-4 py-2 sm:px-6 sm:py-3 bg-primary/10 hover:bg-primary/20 text-primary rounded-full text-xs sm:text-sm font-medium transition-colors"
                 >
                   {area.name}
                 </Link>
@@ -174,23 +179,31 @@ export default async function DeveloperDetailPage({
         )}
 
         {newLaunches.length > 0 && (
-          <section className="mb-12">
-            <h2 className="text-2xl font-bold mb-6">New Launches</h2>
+          <section className="mb-8 sm:mb-12">
+            <h2 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 text-[#05596B]">
+              New Launches
+            </h2>
             <AreaNewLaunchesSlider compounds={newLaunches} />
           </section>
         )}
 
-        <section className="mb-12">
-          <h2 className="text-2xl font-bold mb-6">All Compounds</h2>
+        <section className="mb-8 sm:mb-12">
+          <h2 className="text-xl sm:text-2xl font-bold mb-4 sm:mb-6 text-[#05596B]">
+            All Compounds
+          </h2>
           <AreaCompoundsGrid compounds={regularCompounds} />
         </section>
 
-        <section className="bg-white rounded-xl p-8 shadow-sm">
-          <h2 className="text-2xl font-bold mb-4">About {developer.name}</h2>
-          <p className="text-muted-foreground leading-relaxed whitespace-pre-line">
-            {developer.description}
-          </p>
-        </section>
+        {developer.description && (
+          <section className="bg-white rounded-xl p-4 sm:p-8 shadow-sm">
+            <h2 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4 text-[#05596B]">
+              About {developer.name}
+            </h2>
+            <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed whitespace-pre-line">
+              {developer.description}
+            </p>
+          </section>
+        )}
       </div>
     </main>
   );
