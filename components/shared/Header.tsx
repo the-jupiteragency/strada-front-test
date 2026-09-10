@@ -7,7 +7,7 @@ import { FaWhatsapp } from "react-icons/fa6";
 import { usePathname } from "next/navigation";
 import { useFavorites } from "@/contexts/favorites-context";
 import { useTracking } from "@/contexts/tracking-context";
-import { pushToDataLayer } from "@/lib/dataLayer";
+import { trackCtaClick } from "@/lib/dataLayer";
 import {
   Menu,
   Home,
@@ -51,7 +51,7 @@ export default function Header() {
   }, []);
 
   const handleWhatsappClick = () => {
-    pushToDataLayer({
+    trackCtaClick({
       cta_type: "whatsapp",
       cta_location: "header",
       project_name: trackingData.project_name || "",
@@ -61,7 +61,7 @@ export default function Header() {
   };
 
   const handlePhoneClick = () => {
-    pushToDataLayer({
+    trackCtaClick({
       cta_type: "phone",
       cta_location: "header",
       project_name: trackingData.project_name || "",

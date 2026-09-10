@@ -5,7 +5,7 @@ import { FaWhatsapp } from "react-icons/fa6";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useTracking } from "@/contexts/tracking-context";
-import { pushToDataLayer } from "@/lib/dataLayer";
+import { trackCtaClick } from "@/lib/dataLayer";
 
 interface ContactButtonsProps {
   phoneNumber: string;
@@ -39,7 +39,7 @@ export function ContactButtons({
       : "inline");
 
   const handleWhatsappClick = () => {
-    pushToDataLayer({
+    trackCtaClick({
       cta_type: "whatsapp",
       cta_location: resolvedLocation,
       project_name: compoundName || trackingData.project_name || "",
@@ -49,7 +49,7 @@ export function ContactButtons({
   };
 
   const handlePhoneClick = () => {
-    pushToDataLayer({
+    trackCtaClick({
       cta_type: "phone",
       cta_location: resolvedLocation,
       project_name: compoundName || trackingData.project_name || "",

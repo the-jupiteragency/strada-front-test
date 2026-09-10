@@ -1,7 +1,7 @@
 "use client";
 
 import { FaWhatsapp } from "react-icons/fa6";
-import { pushToDataLayer } from "@/lib/dataLayer";
+import { trackCtaClick } from "@/lib/dataLayer";
 import { useTracking } from "@/contexts/tracking-context";
 
 interface FloatingWhatsAppProps {
@@ -19,7 +19,7 @@ export function FloatingWhatsApp({
   )}`;
 
   const handleClick = () => {
-    pushToDataLayer({
+    trackCtaClick({
       cta_type: "whatsapp",
       cta_location: "floating_button",
       project_name: trackingData.project_name || "",

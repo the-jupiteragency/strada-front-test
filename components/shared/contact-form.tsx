@@ -28,7 +28,7 @@ import { PhoneInput } from "../ui/phone-input";
 import { toast } from "sonner";
 import { MeetingDrawer } from "./meeting-drawer";
 
-import { pushToDataLayer } from "@/lib/dataLayer";
+import { trackFormSuccess } from "@/lib/dataLayer";
 import { getStoredUtmParams } from "@/lib/utm";
 import { useTracking } from "@/contexts/tracking-context";
 
@@ -91,11 +91,10 @@ export default function ContactForm({ initialAreas = [] }: ContactFormProps) {
       if (!response.ok) throw new Error("Failed to send message");
 
       // Push success signal ONLY after backend confirms OK
-      pushToDataLayer({
-        event: "contact_form_success",
+      trackFormSuccess({
         form_name: "contact_us",
         page_type: trackingData.page_type || "contact",
-        location: values.location || trackingData.location || "",
+        location: values.location || trackingData.location || "General",
         ...utmParams,
       });
 
@@ -193,7 +192,7 @@ export default function ContactForm({ initialAreas = [] }: ContactFormProps) {
                         </div>
                       ) : areas.length > 0 ? (
                         areas.map((area) => (
-                          <SelectItem key={area.id} value={area.slug}>
+                          <SelectItem key={area.id} value={area.name}>
                             {area.name}
                           </SelectItem>
                         ))

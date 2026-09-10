@@ -12,13 +12,13 @@ import {
   MapPin,
 } from "lucide-react";
 import { useTracking } from "@/contexts/tracking-context";
-import { pushToDataLayer } from "@/lib/dataLayer";
+import { trackCtaClick } from "@/lib/dataLayer";
 
 export default function Footer() {
   const { trackingData } = useTracking();
 
   const handlePhoneClick = () => {
-    pushToDataLayer({
+    trackCtaClick({
       cta_type: "phone",
       cta_location: "footer",
       project_name: trackingData.project_name || "",
@@ -28,7 +28,7 @@ export default function Footer() {
   };
 
   const handleWhatsappClick = () => {
-    pushToDataLayer({
+    trackCtaClick({
       cta_type: "whatsapp",
       cta_location: "footer",
       project_name: trackingData.project_name || "",

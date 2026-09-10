@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import type { Property } from "@/app/api/types";
 import { FaWhatsapp } from "react-icons/fa6";
 
-import { pushToDataLayer } from "@/lib/dataLayer";
+import { trackCtaClick } from "@/lib/dataLayer";
 import { useTracking } from "@/contexts/tracking-context";
 
 interface PropertyCardProps {
@@ -37,7 +37,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
   };
 
   const handleWhatsappClick = (e: React.MouseEvent) => {
-    pushToDataLayer({
+    trackCtaClick({
       cta_type: "whatsapp",
       cta_location: "property_card",
       project_name: property.compound?.name || trackingData.project_name || "",
@@ -47,7 +47,7 @@ export function PropertyCard({ property }: PropertyCardProps) {
   };
 
   const handlePhoneClick = () => {
-    pushToDataLayer({
+    trackCtaClick({
       cta_type: "phone",
       cta_location: "property_card",
       project_name: property.compound?.name || trackingData.project_name || "",

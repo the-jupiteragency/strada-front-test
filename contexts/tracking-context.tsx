@@ -1,7 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useState, useEffect } from "react";
-import { pushToDataLayer } from "@/lib/dataLayer";
+import { trackPageData } from "@/lib/dataLayer";
 
 export interface PageTrackingData {
   page_type: string;
@@ -53,8 +53,8 @@ export function PageTrackingSetter(data: PageTrackingData) {
 
   useEffect(() => {
     setTrackingData(data);
-    // Push page-level data to dataLayer on mount / route view
-    pushToDataLayer(data);
+    // Clean transient variables and push structured page-level data to dataLayer on mount / route view
+    trackPageData(data);
   }, [
     data.page_type,
     data.project_name,

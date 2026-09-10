@@ -20,6 +20,7 @@ import {
   generatePropertySchema,
 } from "@/lib/structured-data";
 import { PageTrackingSetter } from "@/contexts/tracking-context";
+import { resolveLocationName } from "@/lib/location-helper";
 
 interface CompoundPageProps {
   params: Promise<{
@@ -132,13 +133,18 @@ export default async function CompoundPage({ params }: CompoundPageProps) {
     address: compound.area?.name,
   });
 
+  const resolvedLocation = resolveLocationName(compound.area, compound.name);
+
   return (
     <main className="min-h-screen bg-background pt-20 pb-28 md:pb-12 relative">
       <PageTrackingSetter
         page_type="project_page"
         project_name={compound.name}
         project_id={compound.documentId || String(compound.id)}
-        location={compound.area?.name || ""}
+        property_name=""
+        property_id=""
+        property_type=""
+        location={resolvedLocation}
       />
       <script
         type="application/ld+json"

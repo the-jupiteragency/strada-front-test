@@ -1,14 +1,14 @@
 "use client";
 
 import { Phone } from "lucide-react";
-import { pushToDataLayer } from "@/lib/dataLayer";
+import { trackCtaClick } from "@/lib/dataLayer";
 import { useTracking } from "@/contexts/tracking-context";
 
 export function ContactPhoneLink() {
   const { trackingData } = useTracking();
 
   const handleClick = () => {
-    pushToDataLayer({
+    trackCtaClick({
       cta_type: "phone",
       cta_location: "contact_page",
       project_name: trackingData.project_name || "",
