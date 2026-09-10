@@ -15,6 +15,7 @@ import {
   PaginationPrevious,
 } from "@/components/ui/pagination";
 import { FaWhatsapp } from "react-icons/fa6";
+import { trackCtaClick } from "@/lib/dataLayer";
 
 interface AreaCompoundsGridProps {
   compounds: Compound[];
@@ -168,7 +169,16 @@ export function AreaCompoundsGrid({ compounds }: AreaCompoundsGridProps) {
                 <div className="flex gap-2">
                   <a
                     href="tel:+201100079891"
-                    onClick={(e) => e.stopPropagation()}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      trackCtaClick({
+                        cta_type: "phone",
+                        cta_location: "compounds_grid",
+                        project_name: compound.name,
+                        project_id: compound.documentId || String(compound.id),
+                        page_type: "compounds_list",
+                      });
+                    }}
                     className="flex items-center justify-center w-10 h-10 rounded-full bg-[#E9E8E9] hover:bg-[#E9E8E9]/60 text-[#05596B]"
                   >
                     <Phone className="size-5" />
@@ -179,7 +189,16 @@ export function AreaCompoundsGrid({ compounds }: AreaCompoundsGridProps) {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    onClick={(e) => e.stopPropagation()}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      trackCtaClick({
+                        cta_type: "whatsapp",
+                        cta_location: "compounds_grid",
+                        project_name: compound.name,
+                        project_id: compound.documentId || String(compound.id),
+                        page_type: "compounds_list",
+                      });
+                    }}
                     className="flex items-center justify-center w-10 h-10 rounded-full bg-green-400 hover:bg-green-700"
                   >
                     <FaWhatsapp className="size-5 text-white" />

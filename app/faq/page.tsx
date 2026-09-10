@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
+import { trackCtaClick } from "@/lib/dataLayer";
 
 const faqs = [
   {
@@ -140,6 +141,13 @@ export default function FAQPage() {
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <a
                 href="tel:+201100079891"
+                onClick={() => {
+                  trackCtaClick({
+                    cta_type: "phone",
+                    cta_location: "faq_page",
+                    page_type: "faq",
+                  });
+                }}
                 className="bg-[#E3A325] hover:bg-[#d39822] text-white font-semibold py-3 px-8 rounded-md transition-all duration-300"
               >
                 Call Us
@@ -148,6 +156,13 @@ export default function FAQPage() {
                 href="https://wa.me/201100079891?text=Hi%2C%20I%20have%20a%20question"
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => {
+                  trackCtaClick({
+                    cta_type: "whatsapp",
+                    cta_location: "faq_page",
+                    page_type: "faq",
+                  });
+                }}
                 className="bg-green-500 hover:bg-green-600 text-white font-semibold py-3 px-8 rounded-md transition-all duration-300"
               >
                 WhatsApp Us

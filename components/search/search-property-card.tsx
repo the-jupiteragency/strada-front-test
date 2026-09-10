@@ -19,6 +19,7 @@ import { Button } from "@/components/ui/button";
 import type { Property } from "@/app/api/types";
 import { useFavorites } from "@/contexts/favorites-context";
 import { FaWhatsapp } from "react-icons/fa6";
+import { trackCtaClick } from "@/lib/dataLayer";
 
 interface SearchPropertyCardProps {
   property: Property;
@@ -108,9 +109,17 @@ export function SearchPropertyCard({ property }: SearchPropertyCardProps) {
             className="h-10 w-10 rounded-full bg-[#25D366] hover:bg-[#20BA5A]"
             onClick={(e) => {
               e.preventDefault();
+              trackCtaClick({
+                cta_type: "whatsapp",
+                cta_location: "search_property_card",
+                project_name: property.compound?.name || "",
+                project_id: property.compound?.documentId || String(property.compound?.id || ""),
+                page_type: "search",
+              });
               window.open(
                 `https://wa.me/201100079891?text=I'm interested in ${property.name}`,
                 "_blank",
+                "noopener,noreferrer"
               );
             }}
           >
@@ -122,6 +131,13 @@ export function SearchPropertyCard({ property }: SearchPropertyCardProps) {
             className="h-10 w-10 rounded-full bg-[#05596B] hover:bg-[#028180]"
             onClick={(e) => {
               e.preventDefault();
+              trackCtaClick({
+                cta_type: "phone",
+                cta_location: "search_property_card",
+                project_name: property.compound?.name || "",
+                project_id: property.compound?.documentId || String(property.compound?.id || ""),
+                page_type: "search",
+              });
               window.location.href = "tel:+201100079891";
             }}
           >

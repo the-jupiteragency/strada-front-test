@@ -18,6 +18,7 @@ const formatPrice = (price: string | number) => {
   }).format(numPrice);
 };
 import { FaWhatsapp } from "react-icons/fa6";
+import { trackCtaClick } from "@/lib/dataLayer";
 
 interface SearchCompoundCardProps {
   compound: Compound;
@@ -221,7 +222,16 @@ export function SearchCompoundCard({ compound }: SearchCompoundCardProps) {
           <div className="flex gap-1.5">
             <a
               href="tel:+201100079891"
-              onClick={(e) => e.stopPropagation()}
+              onClick={(e) => {
+                e.stopPropagation();
+                trackCtaClick({
+                  cta_type: "phone",
+                  cta_location: "search_compound_card",
+                  project_name: compound.name,
+                  project_id: compound.documentId || String(compound.id),
+                  page_type: "search",
+                });
+              }}
               className="flex items-center justify-center w-8 h-8 rounded-full bg-[#E9E8E9] hover:bg-[#E9E8E9]/60 text-[#05596B]"
             >
               <Phone className="size-4" />
@@ -232,7 +242,16 @@ export function SearchCompoundCard({ compound }: SearchCompoundCardProps) {
               )}`}
               target="_blank"
               rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
+              onClick={(e) => {
+                e.stopPropagation();
+                trackCtaClick({
+                  cta_type: "whatsapp",
+                  cta_location: "search_compound_card",
+                  project_name: compound.name,
+                  project_id: compound.documentId || String(compound.id),
+                  page_type: "search",
+                });
+              }}
               className="flex items-center justify-center w-8 h-8 rounded-full bg-green-400 hover:bg-green-700"
             >
               <FaWhatsapp className="size-4 text-white" />
